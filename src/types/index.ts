@@ -27,3 +27,14 @@ export interface Experience {
   description: string[];
   technologies: string[];
 }
+
+export interface SiteSettings {
+  displayName: string;
+  profileImageUrl: string;
+  profileAvatarUrl: string;
+  backgroundUrl: string;
+  headerTitle: string;
+  headerSubtitle: string;
+  resumeEnabled: boolean;
+  hasCustomResume: boolean;
+}

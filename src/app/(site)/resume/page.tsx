@@ -12,10 +12,11 @@ import {
 } from 'lucide-react';
 
 export default function ResumePage() {
-  const resumePdfPath = "/resume.pdf";
+  const resumePdfPath = "/api/public/resume";
+  const resumeDownloadPath = `${resumePdfPath}?download=1`;
 
   return (
-    // Added pt-28 to push content safely below your fixed main navbar
+    // Keep resume content below the fixed site navbar.
     <main className="min-h-screen w-full max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 text-slate-100 overflow-x-hidden">
       
       {/* Sub-Header Navigation Bar */}
@@ -40,7 +41,7 @@ export default function ResumePage() {
           </a>
 
           <a
-            href={resumePdfPath}
+            href={resumeDownloadPath}
             download="Heng_Ratha_Resume.pdf"
             className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-semibold text-sm hover:bg-cyan-500/20 hover:border-cyan-400 transition-all shadow-lg shadow-cyan-500/10"
           >
@@ -145,7 +146,7 @@ export default function ResumePage() {
               Need an ATS-formatted PDF file to send to recruiters?
             </p>
             <a
-              href={resumePdfPath}
+              href={resumeDownloadPath}
               download="Heng_Ratha_Resume.pdf"
               className="mt-2 w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm text-center transition-colors flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20"
             >

@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: portfolio-admin-api
+    runtime: node
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: DATABASE_URL
+        sync: false
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: AUTH_URL
+        sync: false
+      - key: AUTH_TRUST_HOST
+        value: "true"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: AUTH_GOOGLE_ID
+        sync: false
+      - key: AUTH_GOOGLE_SECRET
+        sync: false
+      - key: AUTH_FACEBOOK_ID
+        sync: false
+      - key: AUTH_FACEBOOK_SECRET
+        sync: false
+      - key: AUTH_FACEBOOK_ADMIN_ID
+        sync: false
+      - key: AUTH_RESEND_KEY
+        sync: false
+      - key: AUTH_EMAIL_FROM
+        sync: false
+      - key: PUBLIC_SITE_ORIGIN
+        sync: false
+      - key: CONTENT_API_URL
+        sync: false
+      - key: NEXT_PUBLIC_API_URL
+        sync: false

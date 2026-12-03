@@ -1,10 +1,13 @@
 'use client';
 
+/* eslint-disable @next/next/no-img-element */
+
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Terminal } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useSiteSettings } from '@/components/SiteSettingsProvider';
 
 const navLinks = [
   { name: 'About', href: '#hero' },
@@ -15,6 +18,7 @@ const navLinks = [
 ];
 
 export const Navbar = () => {
+  const settings = useSiteSettings();
   const pathname = usePathname();
   const isHomePage = pathname === '/';
 
@@ -89,7 +93,10 @@ export const Navbar = () => {
   }, [isHomePage]);
 
   // Split string into characters for continuous pop wave loop
-  const fullName = 'RathaHeng'.split('');
+  const [firstName, ...otherNames] = settings.displayName.trim().split(/\s+/);
+  const secondaryName = otherNames.join(' ');
+  const fullName = `${firstName}${secondaryName}`.split('');
+  const primaryNameLength = firstName.length;
     const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -133,22 +140,21 @@ export const Navbar = () => {
               }}
               transition={{ type: 'spring', stiffness: 300, damping: 15 }}
             >
-              <Terminal className="w-4 h-4" />
             </motion.div>
 
             {/* Typography with Continuous Character Pop Wave (Solid Colors) */}
             <div className="flex items-center text-lg font-bold tracking-tight select-none py-0.5">
               {fullName.map((char, index) => {
-                const isRatha = index < 5; // "Ratha" = index 0-4 (White), "Heng" = index 5-8 (Cyan)
+                const isPrimaryName = index < primaryNameLength;
 
                 return (
                   <React.Fragment key={index}>
                     {/* Add spacing between 'Ratha' and 'Heng' */}
-                    {index === 5 && <span className="w-1" />}
+                    {index === primaryNameLength && secondaryName && <span className="w-1" />}
 
                     <motion.span
                       className={`inline-block ${
-                        isRatha ? 'text-slate-100' : 'text-cyan-400'
+                        isPrimaryName ? 'text-slate-100' : 'text-cyan-400'
                       }`}
                       animate={{
                         scale: [1, 1.35, 1],

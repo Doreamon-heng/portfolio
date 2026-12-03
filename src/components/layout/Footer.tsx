@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Heart, ArrowUp, Terminal } from "lucide-react";
 import { FaGithub, FaFacebook, FaTelegram, FaEnvelope, FaTiktok } from "react-icons/fa";
+import { useSiteSettings } from "@/components/SiteSettingsProvider";
 
 const socialLinks = [
   { name: "GitHub", href: "https://github.com/Doreamon-heng", icon: FaGithub },
@@ -22,6 +23,8 @@ const footerNav = [
 ];
 
 export const Footer = () => {
+  const settings = useSiteSettings();
+  const [firstName, ...otherNames] = settings.displayName.trim().split(/\s+/);
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -45,7 +48,10 @@ export const Footer = () => {
           >
             <Terminal className="w-5 h-5 text-cyan-400" />
             <span>
-              Ratha<span className="text-cyan-400">Heng</span>
+              {firstName}
+              {otherNames.length > 0 && (
+                <span className="text-cyan-400"> {otherNames.join(" ")}</span>
+              )}
             </span>
           </Link>
 
@@ -97,7 +103,7 @@ export const Footer = () => {
 
       {/* Bottom Row: Minimal Copyright */}
       <div className="max-w-5xl mx-auto px-6 mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-slate-500 text-center sm:text-left">
-        <p>© {currentYear} Heng Ratha. All rights reserved.</p>
+        <p>© {currentYear} {settings.displayName}. All rights reserved.</p>
 
         <p className="flex items-center gap-1.5">
           Built with{" "}

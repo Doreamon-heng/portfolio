@@ -5,8 +5,11 @@ import React from 'react';
 import { ArrowRight, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { useSiteSettings } from '@/components/SiteSettingsProvider';
 
 export const HeroSection = () => {
+  const settings = useSiteSettings();
+
   return (
     <section
       id='hero'
@@ -23,13 +26,11 @@ export const HeroSection = () => {
           </div>
 
           <h1 className='text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 leading-tight'>
-            Web Developer{' '}
-            <span className='text-amber-50'>Application Experiences </span>
+            {settings.headerTitle}
           </h1>
 
           <p className='mt-6 text-lg text-slate-400 leading-relaxed'>
-            Web Developer | Next.js · Nuxt.js · React.js · Laravel · MERN
-            Stack — Building high-performance web systems from interface to API.
+            {settings.headerSubtitle}
           </p>
 
           {/* Buttons */}
@@ -75,12 +76,23 @@ export const HeroSection = () => {
               </motion.div>
             </a>
 
-            <Link
-              href='/resume'
-              className='px-6 py-3.5 rounded-2xl border border-white/15 bg-slate-950/60 backdrop-blur-xl text-slate-100 font-semibold text-sm flex items-center gap-2.5 hover:bg-slate-900/50 hover:border-cyan-400/50 hover:text-cyan-300 transition-all duration-300 shadow-xl cursor-pointer group'>
-              <FileText className='w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform duration-300' />
-              <span>View Resume</span>
-            </Link>
+            {settings.resumeEnabled ? (
+              <Link
+                href='/resume'
+                className='px-6 py-3.5 rounded-2xl border border-white/15 bg-slate-950/60 backdrop-blur-xl text-slate-100 font-semibold text-sm flex items-center gap-2.5 hover:bg-slate-900/50 hover:border-cyan-400/50 hover:text-cyan-300 transition-all duration-300 shadow-xl cursor-pointer group'>
+                <FileText className='w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform duration-300' />
+                <span>View Resume</span>
+              </Link>
+            ) : (
+              <button
+                type='button'
+                disabled
+                aria-disabled='true'
+                className='px-6 py-3.5 rounded-2xl border border-white/15 bg-slate-950/60 text-slate-100 font-semibold text-sm flex items-center gap-2.5 shadow-xl opacity-50 cursor-not-allowed'>
+                <FileText className='w-4 h-4 text-cyan-400' />
+                <span>View Resume</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -115,8 +127,8 @@ export const HeroSection = () => {
               <div className='relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden bg-slate-950 p-[3px]'>
                 <div className='w-full h-full rounded-full overflow-hidden bg-slate-900 border border-slate-800/80'>
                   <img
-                    src='/images/profile.png'
-                    alt='Profile Avatar'
+                    src={settings.profileAvatarUrl}
+                    alt={`${settings.displayName} profile avatar`}
                     className='w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500 ease-out'
                   />
                 </div>

@@ -3,16 +3,17 @@
 import React, { useState } from 'react';
 import { SectionHeading } from '../ui/SectionHeading';
 import { ProjectCard } from '../ui/ProjectCard';
-import { projectsData } from '@/data/projects';
+import { NotFoundState } from '../ui/NotFoundState';
+import { Project } from '@/types';
 
 const categories = ['All', 'Fullstack', 'Frontend', 'Backend'];
 
-export const ProjectsSection = () => {
+export const ProjectsSection = ({ projects }: { projects: Project[] }) => {
   const [filter, setFilter] = useState('All');
 
   const filteredProjects = filter === 'All'
-    ? projectsData
-    : projectsData.filter((p) => p.category === filter);
+    ? projects
+    : projects.filter((p) => p.category === filter);
 
   return (
     <section id="projects" className="py-20 w-full max-w-6xl mx-auto px-6 border-t border-slate-800/50">
@@ -38,12 +39,21 @@ export const ProjectsSection = () => {
         ))}
       </div>
 
-      {/* Grid Display */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
+      {filteredProjects.length === 0 ? (
+        <NotFoundState
+          message={
+            projects.length === 0
+              ? "No projects are available yet."
+              : `No ${filter.toLowerCase()} projects were found.`
+          }
+        />
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      )}
     </section>
   );
 };

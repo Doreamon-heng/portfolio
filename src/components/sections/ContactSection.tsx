@@ -2,8 +2,8 @@
 
 import React, { useState, useRef } from 'react';
 import { SectionHeading } from '../ui/SectionHeading';
-import { Send, CheckCircle, Loader2 } from 'lucide-react';
-import emailjs from '@emailjs/browser';
+import { Send, CheckCircle } from 'lucide-react';
+import { IosSpinner } from '../ui/IosSpinner';
 
 export const ContactSection = () => {
   const formRef = useRef<HTMLFormElement>(null);
@@ -11,30 +11,38 @@ export const ContactSection = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formRef.current) return;
+
     setLoading(true);
     setError('');
 
-    // Paste your EmailJS keys here
-    const SERVICE_ID = 'service_l9ywcuk'; // Replace with your Service ID
-    const TEMPLATE_ID = 'template_lqrnksw'; // Replace with your Template ID
-    const PUBLIC_KEY = 'Yd_ZFnQi2qH7YLonx'; // Replace with your Public Key
+    const formData = new FormData(formRef.current);
+    const apiBase = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "") ?? "";
 
-    if (!formRef.current) return;
-
-    emailjs
-      .sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, PUBLIC_KEY)
-      .then(() => {
-        setSubmitted(true);
-      })
-      .catch((err) => {
-        console.error('EmailJS Error:', err);
-        setError('Failed to send message. Check console for details.');
-      })
-      .finally(() => {
-        setLoading(false);
+    try {
+      const response = await fetch(`${apiBase}/api/public/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("user_name"),
+          email: formData.get("user_email"),
+          message: formData.get("message"),
+        }),
       });
+
+      if (!response.ok) {
+        throw new Error(`Contact request failed with status ${response.status}.`);
+      }
+
+      setSubmitted(true);
+    } catch (error) {
+      console.error("Unable to submit contact message.", error);
+      setError('Failed to send message. Please try again later.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -97,7 +105,7 @@ export const ContactSection = () => {
             >
               {loading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" /> Sending...
+                  <IosSpinner label="Sending message" className="size-4 text-slate-950" /> Sending...
                 </>
               ) : (
                 <>
