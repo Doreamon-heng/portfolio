@@ -18,8 +18,11 @@ account data are not editable from this page.
    npm install
    ```
 
-2. Copy `.env.example` to `.env` and configure `DATABASE_URL`, `ADMIN_EMAIL`,
-   `AUTH_SECRET`, and the provider settings you plan to use. Never commit `.env`.
+2. Copy `.env.example` to `.env` and configure `DATABASE_URL`,
+   `DATABASE_URL_UNPOOLED`, `ADMIN_EMAIL`, `AUTH_SECRET`, and the provider
+   settings you plan to use. For Neon, use the pooled connection for
+   `DATABASE_URL` and the direct connection for `DATABASE_URL_UNPOOLED`. Never
+   commit `.env`.
    To enable image uploads in the admin content manager and website settings, configure
    `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`.
    Get these values from the Cloudinary console, add them to the project root
@@ -128,9 +131,9 @@ provide the values marked `sync: false`, then set:
 - OAuth callback URLs to the Render service URL above.
 
 On the public site's hosting platform, set `CONTENT_API_URL` and
-`NEXT_PUBLIC_API_URL` to the Render API URL. Keep `DATABASE_URL` server-side and
-available at build time for Prisma Client generation; never expose it with a
-`NEXT_PUBLIC_` prefix. Do not configure `ADMIN_EMAIL` on the public-site
+`NEXT_PUBLIC_API_URL` to the Render API URL. Keep both database URLs server-side
+and available at build time for Prisma Client generation and migrations; never
+expose them with a `NEXT_PUBLIC_` prefix. Do not configure `ADMIN_EMAIL` on the public-site
 deployment if dashboard access should exist only on Render.
 
 Apply migrations and seed the database before routing public traffic to the new

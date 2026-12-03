@@ -36,7 +36,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         url: "https://graph.facebook.com/me?fields=id,name,picture",
       },
       profile(profile) {
-        const ownerFacebookId = process.env.AUTH_FACEBOOK_ID?.trim();
+        const ownerFacebookId = process.env.AUTH_FACEBOOK_ADMIN_ID?.trim();
         const adminEmail = normalizeEmail(process.env.ADMIN_EMAIL);
         const isOwner =
           Boolean(ownerFacebookId) && profile.id === ownerFacebookId;
@@ -93,16 +93,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       const adminEmail = normalizeEmail(process.env.ADMIN_EMAIL);
 
       if (account?.provider === "facebook") {
-        const ownerFacebookId = process.env.AUTH_FACEBOOK_ID?.trim();
+        const ownerFacebookId = process.env.AUTH_FACEBOOK_ADMIN_ID?.trim();
         if (!ownerFacebookId) {
           console.error(
-            "Facebook sign-in rejected: AUTH_FACEBOOK_ID is not configured.",
+            "Facebook sign-in rejected: AUTH_FACEBOOK_ADMIN_ID is not configured.",
           );
           return false;
         }
         if (!/^\d+$/.test(ownerFacebookId)) {
           console.error(
-            "Facebook sign-in rejected: AUTH_FACEBOOK_ID must be the numeric owner profile ID, not an access token.",
+            "Facebook sign-in rejected: AUTH_FACEBOOK_ADMIN_ID must be the numeric owner profile ID, not an access token.",
           );
           return false;
         }

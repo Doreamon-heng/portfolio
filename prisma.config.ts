@@ -10,6 +10,8 @@ export default defineConfig({
     seed: "tsx src/prisma/seed.ts",
   },
   datasource: {
-    url: env("DATABASE_URL"),
+    // Prisma CLI operations such as migrate deploy need Neon’s direct connection.
+    // The application keeps using DATABASE_URL, which Neon provides through its pooler.
+    url: env("DATABASE_URL_UNPOOLED"),
   },
 });
