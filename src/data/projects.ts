@@ -20,7 +20,7 @@ export const projectsData: Project[] = [
     description:
       'A full website topup game with backend API integration, and secure payment processing. frontend built with Nuxt.js and Tailwind CSS, backend powered by Laravel API and MySQL database, integrated with Bakong API for seamless transactions.on this project frontend hosting on vercel, backbend hosting on render and database with aivencloud.',
     category: 'Fullstack',
-    tags: ['Nuxt Js', 'Tailwind CSS', 'Laravel API', 'MySQL' , 'Bakong API'],
+    tags: ['Next.js', 'Tailwind CSS', 'Laravel API', 'MySQL' , 'Bakong API'],
     image:
       '/images/nexus-topup.png',
     demoUrl: 'https://gametopup-frontend-delta.vercel.app/',

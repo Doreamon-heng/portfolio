@@ -8,7 +8,7 @@ export const ExperienceSection = () => {
     <section id="experience" className="py-20 w-full max-w-6xl mx-auto px-6 border-t border-slate-800/50">
       <SectionHeading
         title="Practical Experience"
-        subtitle="My journey in engineering high-quality web and mobile applications."
+        subtitle="My journey in engineering high-quality web developments."
       />
 
       <div className="relative border-l border-slate-800 ml-4 md:ml-6 space-y-10">
