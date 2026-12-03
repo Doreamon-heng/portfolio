@@ -5,6 +5,30 @@ import Resend from "next-auth/providers/resend";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { prisma } from "@/lib/prisma";
 
+function isLoopbackUrl(value: string | undefined) {
+  if (!value) return false;
+
+  try {
+    const hostname = new URL(value).hostname;
+    return (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "[::1]"
+    );
+  } catch {
+    return false;
+  }
+}
+
+const configuredAuthUrl = process.env.AUTH_URL ?? process.env.NEXTAUTH_URL;
+if (process.env.NODE_ENV === "production" && isLoopbackUrl(configuredAuthUrl)) {
+  delete process.env.AUTH_URL;
+  delete process.env.NEXTAUTH_URL;
+  console.warn(
+    "Ignoring a loopback Auth.js URL in production; using the request host instead.",
+  );
+}
+
 function normalizeEmail(email: string | null | undefined) {
   return email?.trim().toLowerCase() ?? "";
 }
